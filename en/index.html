@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promtech | Web design and development for businesses in Egypt</title>
+<meta name="description" content="Promtech designs and builds websites for companies and small businesses in Egypt: landing pages, company sites and online stores. Fast on mobile, and you edit the content yourself after handover.">
+<meta name="theme-color" content="#060A17">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://example.com/en/"><!-- change example.com to your domain after deploying -->
+<link rel="alternate" hreflang="ar" href="https://example.com/">
+<link rel="alternate" hreflang="en" href="https://example.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://example.com/en/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Promtech">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta property="og:title" content="Promtech | Web design and development for businesses">
+<meta property="og:description" content="A landing page, a company site, or an online store. Fast on mobile, and you edit the content yourself.">
+<meta property="og:url" content="https://example.com/en/">
+<meta property="og:image" content="https://example.com/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Promtech · web design and development">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Promtech | Web design and development">
+<meta name="twitter:description" content="A landing page, a company site, or an online store. Fast on mobile.">
+<meta name="twitter:image" content="https://example.com/assets/img/og-image.png">
+
+<link rel="icon" href="../assets/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../assets/fonts/ibmplex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibmplex-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/styles.css">
+<style>html{background:#080a0f}html:not(.lang-ready) body{visibility:hidden}</style>
+<noscript><style>html:not(.lang-ready) body{visibility:visible}</style></noscript>
+<script>(function(){
+  try{
+    var PAGE='en', KEY='promtech_lang', AKEY='promtech_lang_auto';
+    var OTHER=PAGE==='ar'?'en/index.html':'../index.html';
+    var ARABIC=['EG','SA','AE','KW','QA','BH','OM','JO','LB','IQ','SY','YE','PS','LY','SD','MA','DZ','TN','MR','DJ','SO','KM'];
+    var root=document.documentElement, done=false;
+    function ready(){root.classList.add('lang-ready');}
+    function go(){location.replace(OTHER);}
+    function get(s,k){try{return s.getItem(k);}catch(e){return null;}}
+    function set(s,k,v){try{s.setItem(k,v);}catch(e){}}
+    function settle(lang){set(sessionStorage,AKEY,lang); if(lang!==PAGE){go();}else{ready();}}
+    setTimeout(ready,1800);
+    var choice=get(localStorage,KEY);
+    if(choice==='ar'||choice==='en'){ if(choice!==PAGE){go();}else{ready();} return; }
+    var auto=get(sessionStorage,AKEY);
+    if(auto==='ar'||auto==='en'){ if(auto!==PAGE){go();}else{ready();} return; }
+    var langs=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];
+    for(var i=0;i<langs.length;i++){ if(/^ar\b/i.test(langs[i]||'')){ settle('ar'); return; } }
+    function decide(code){
+      if(done){return;} done=true;
+      var lang=(code&&ARABIC.indexOf(String(code).toUpperCase())>-1)?'ar':'en';
+      settle(lang);
+    }
+    var timer=setTimeout(function(){decide(null);},900);
+    function ask(url,pick,next){
+      try{ fetch(url,{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+        var c=pick(d); if(c){clearTimeout(timer);decide(c);} else {next();}
+      }).catch(next); }catch(e){ next(); }
+    }
+    ask('https://ipwho.is/?fields=country_code',function(d){return d&&d.country_code;},function(){
+      ask('https://ipapi.co/json/',function(d){return d&&d.country;},function(){clearTimeout(timer);decide(null);});
+    });
+  }catch(e){ document.documentElement.classList.add('lang-ready'); }
+})();</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Promtech",
+  "alternateName": "برومتيك",
+  "description": "Web design and development for companies and small businesses in Egypt: landing pages, company sites and online stores.",
+  "url": "https://example.com/en/",
+  "telephone": "+201021875669",
+  "email": "ahmed.samaha212@gmail.com",
+  "address": { "@type": "PostalAddress", "addressLocality": "Ismailia", "addressCountry": "EG" },
+  "areaServed": { "@type": "Country", "name": "Egypt" },
+  "knownLanguage": ["ar", "en"],
+  "knowsLanguage": ["ar", "en"],
+  "priceRange": "5000-15000 EGP"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Promtech · home">
+      <span class="brand-mark" aria-hidden="true">
+        <img src="../assets/img/logo.png" width="40" height="40" alt="" decoding="async">
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Promtech</span>
+        <span class="brand-sub">Web design &amp; development</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Main menu">
+      <a href="#services">Packages</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" data-wa="Hi Promtech, I would like details and pricing for a website" href="https://wa.me/201021875669">WhatsApp us</a>
+    </nav>
+
+      <a class="lang-switch" href="../index.html" hreflang="ar" lang="ar" dir="rtl" data-set-lang="ar" aria-label="Switch to Arabic">عربي</a>
+    <a class="btn btn-primary header-cta" data-wa="Hi Promtech, I would like details and pricing for a website" href="https://wa.me/201021875669">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg>
+      WhatsApp
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ======================= HERO ======================= -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> Based in Ismailia · working across Egypt</p>
+        <h1>A website that brings you clients,<br><span class="hl">and keeps working without you.</span></h1>
+        <p class="lead">
+          Promtech designs and builds websites for companies and small businesses: a landing page, a company site, or an online store.
+          Fast on mobile, and after handover you edit every word of it yourself, without a developer.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" data-wa="Hi Promtech, I want to build a website. My business: ..." href="https://wa.me/201021875669">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg>
+            Message us on WhatsApp
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#services">See packages</a>
+        </div>
+        <p class="micro">Send one message about your project and you get a written plan and price back. No commitment until you approve.</p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="mock" aria-hidden="true">
+          <div class="mock-bar">
+            <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
+            <span class="mock-url">your-business.com</span>
+          </div>
+          <div class="mock-body">
+            <div class="mock-hero">
+              <span class="sk sk-1"></span>
+              <span class="sk sk-2"></span>
+              <span class="sk-btn"></span>
+            </div>
+            <div class="mock-cards">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="mock-lines"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+        <div class="float-card float-price">
+          <span class="fc-label">Landing pages from</span>
+          <span class="fc-value"><span data-price="landing">[ price ]</span> <span data-currency>EGP</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <ul class="chips" aria-label="What every project includes">
+        <li>Design built for your business</li>
+        <li>Arabic, right to left</li>
+        <li>Arabic admin panel</li>
+        <li>Hosting and domain in your name</li>
+        <li>Support after handover</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ======================= SERVICES ======================= -->
+  <section class="section" id="services">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <p class="kicker">Packages</p>
+        <h2>Three ways to start</h2>
+        <p class="section-sub">Every package is delivered live, with exactly what is and is not included written down. Prices are in Egyptian pounds.</p>
+      </header>
+
+      <div class="cards">
+        <article class="card" data-reveal>
+          <h3>Landing page</h3>
+          <p class="card-sub">One page focused on a single goal: fill a form, call you, or buy.</p>
+          <p class="price">From <span data-price="landing">[ price ]</span> <span data-currency>EGP</span></p>
+          <ul class="ticks">
+            <li>Design built for your business</li>
+            <li>Sticky WhatsApp button</li>
+            <li>Contact form wired to your email</li>
+            <li>Fast on mobile</li>
+            <li>Google Analytics connected</li>
+            <li>Delivered on your domain</li>
+          </ul>
+          <p class="card-note">Best for an ad campaign, a product launch, or a single service.</p>
+          <a class="btn btn-outline btn-block" data-wa="Hi Promtech, I am interested in the landing page package. Could you send details and pricing?" href="https://wa.me/201021875669">Request this package</a>
+        </article>
+
+        <article class="card card-featured" data-reveal>
+          <span class="tag">Most requested</span>
+          <h3>Company website</h3>
+          <p class="card-sub">Five pages that introduce your services and work, and build trust before the first call.</p>
+          <p class="price">From <span data-price="company">[ price ]</span> <span data-currency>EGP</span></p>
+          <ul class="ticks">
+            <li>Home page + About</li>
+            <li>Detailed services page</li>
+            <li>Work page with a photo gallery</li>
+            <li>Arabic admin panel</li>
+            <li>Basic SEO setup</li>
+            <li>Google Maps and social links</li>
+          </ul>
+          <p class="card-note">Best for clinics, offices, contractors, and education centres.</p>
+          <a class="btn btn-primary btn-block" data-wa="Hi Promtech, I am interested in the company website package. Could you send details and pricing?" href="https://wa.me/201021875669">Request this package</a>
+        </article>
+
+        <article class="card" data-reveal>
+          <h3>Online store</h3>
+          <p class="card-sub">A full store with products, cart and checkout, and you manage the orders yourself.</p>
+          <p class="price">From <span data-price="store">[ price ]</span> <span data-currency>EGP</span></p>
+          <ul class="ticks">
+            <li>Products, categories and photos</li>
+            <li>Cart and checkout page</li>
+            <li>Cash on delivery or online payment</li>
+            <li>Order and stock management</li>
+            <li>Discount codes</li>
+            <li>WhatsApp connected for enquiries</li>
+          </ul>
+          <p class="card-note">Best for stores selling on Facebook that want a permanent home.</p>
+          <a class="btn btn-outline btn-block" data-wa="Hi Promtech, I am interested in the online store package. Could you send details and pricing?" href="https://wa.me/201021875669">Request this package</a>
+        </article>
+      </div>
+
+      <p class="under-cards" data-reveal>No package fits? We write a custom quote based on pages and content.</p>
+
+      <div class="retainer" data-reveal>
+        <div class="retainer-copy">
+          <strong>Monthly maintenance</strong>
+          <span>Backups, security updates, small edits, and someone to call when something breaks.</span>
+        </div>
+        <p class="retainer-price"><span data-price="maintenance">600</span> EGP <span class="per">/ month</span></p>
+        <a class="btn btn-outline" data-wa="Hi Promtech, I would like details about monthly maintenance." href="https://wa.me/201021875669">Ask about maintenance</a>
+      </div>
+
+      <div class="also" data-reveal>
+        <p class="also-title">We also do</p>
+        <ul class="also-list">
+          <li><strong>Custom software</strong><span>An admin panel, a booking system, or an internal tool for your team.</span></li>
+          <li><strong>Rebuilding old sites</strong><span>Slow, or broken on mobile? We rebuild it.</span></li>
+          <li><strong>Coding courses</strong><span>One-to-one or small-group training on building websites.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= OFFER =======================
+       First 3 clients offer. To hide it: in assets/js/config.js
+       set launchOffer.enabled = false, or delete this whole block.
+       ===================================================== -->
+  <section class="offer" id="offer">
+    <div class="wrap offer-inner" data-reveal>
+      <div class="offer-copy">
+        <span class="offer-badge">Limited offer · first 3 clients</span>
+        <h2>First 3 clients: a landing page for <span class="nowrap"><span data-price="offer">4,000</span> <span data-currency>EGP</span></span></h2>
+        <p>
+          Instead of the package price, the first 3 clients get the landing page for less, in exchange for two things only:
+          a written review after handover, and permission to show the work in our portfolio.
+        </p>
+        <ul class="offer-points">
+          <li>Exactly the same work, not a cut-down version</li>
+          <li>Your review is written after you receive and try it</li>
+          <li>Only for the first 3 clients; the listed prices apply after that</li>
+        </ul>
+      </div>
+      <div class="offer-cta">
+        <p class="offer-price"><span data-price="offer">4,000</span> <span data-currency>EGP</span></p>
+        <p class="offer-price-note">instead of <span data-price="landing">5,000</span> <span data-currency>EGP</span> · landing page</p>
+        <a class="btn btn-primary btn-lg btn-block" data-wa="Hi Promtech, I would like to claim a spot in the first 3 clients offer (landing page)." href="https://wa.me/201021875669">Claim a spot</a>
+        <p class="offer-fine">For new clients. We confirm it in the first message.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= AUDIENCE ======================= -->
+  <section class="audience">
+    <div class="wrap audience-inner">
+      <p class="audience-title">We work with</p>
+      <ul class="audience-list">
+        <li>Clinics and dentists</li>
+        <li>Restaurants and cafés</li>
+        <li>Contracting and fit-out</li>
+        <li>Education centres</li>
+        <li>Clothing stores</li>
+        <li>Accounting offices</li>
+        <li>Gyms and sports centres</li>
+        <li>Pharmacies</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ======================= WORK ======================= -->
+  <section class="section section-alt" id="work">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <p class="kicker">Our work</p>
+        <h2>Real projects, not mockups</h2>
+        <p class="section-sub">Three projects built from scratch: a store with an admin panel, a full accounting system, and a fast storefront.</p>
+      </header>
+
+      <div class="work-grid">
+        <article class="work-card" data-reveal>
+          <div class="work-thumb work-thumb--shot">
+            <span class="work-badge work-badge--live">Live</span>
+            <img class="shot" src="../assets/img/work-store-1.jpg" width="1270" height="600" alt="Promtech Store homepage with product categories" loading="lazy" decoding="async">
+            <img class="shot shot-alt" src="../assets/img/work-store-2.jpg" width="1270" height="600" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          </div>
+          <div class="work-body">
+            <h3>Promtech Store</h3>
+            <p>Online fashion store · Arabic and English</p>
+            <p class="work-note">Six categories, search and price filters, discounts and a cart, with orders finishing on WhatsApp. A full admin panel adds and edits products, categories and store settings without code.</p>
+            <a class="work-link work-link--live" href="https://brand-store-ochre.vercel.app" target="_blank" rel="noopener noreferrer">
+              Visit the site
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17 7 7M15 7H7v8"/></svg>
+            </a>
+          </div>
+        </article>
+        <article class="work-card" data-reveal>
+          <div class="work-thumb work-thumb--shot">
+            <span class="work-badge">Windows</span>
+            <img class="shot" src="../assets/img/work-eledara-1.jpg" width="1270" height="600" alt="Sales invoice screen in the eledara app with product name suggestions" loading="lazy" decoding="async">
+            <img class="shot shot-alt" src="../assets/img/work-eledara-2.jpg" width="1270" height="600" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          </div>
+          <div class="work-body">
+            <h3>eledara</h3>
+            <p>Accounting and inventory · Windows app</p>
+            <p class="work-note">Eleven modules in one program: cash boxes, customers, suppliers, sales and purchase invoices with payment states, returns, and inventory with stock counts and a basket. The dashboard pulls each cash box movement and the customer and supplier balances into a single day view.</p>
+            <span class="work-link work-link--muted">Not online · runs on Windows</span>
+          </div>
+        </article>
+        <article class="work-card" data-reveal>
+          <div class="work-thumb work-thumb--shot">
+            <span class="work-badge">Local build</span>
+            <img class="shot" src="../assets/img/work-market-1.jpg" width="1270" height="600" alt="Market homepage with product categories" loading="lazy" decoding="async">
+            <img class="shot shot-alt" src="../assets/img/work-market-2.jpg" width="1270" height="600" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          </div>
+          <div class="work-body">
+            <h3>Market</h3>
+            <p>Grocery and food store · English</p>
+            <p class="work-note">A light, fast English storefront: hero, five categories (vegetables, seafood, baking, beef, fruit), and a product grid with price and weight. The cart drawer buys or cancels each line on its own, and the total updates with every move.</p>
+            <span class="work-link work-link--muted">Not published · runs locally</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= PROCESS ======================= -->
+  <section class="section" id="process">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <p class="kicker">Process</p>
+        <h2>Four steps, from first message to handover</h2>
+        <p class="section-sub">No surprises in between: every step is known before it starts.</p>
+      </header>
+
+      <ol class="steps">
+        <li data-reveal>
+          <span class="step-num">1</span>
+          <h3>WhatsApp message</h3>
+          <p>Tell us what you do, who your customer is, and what the site should achieve. Send any sites you like the look of.</p>
+        </li>
+        <li data-reveal>
+          <span class="step-num">2</span>
+          <h3>Written proposal</h3>
+          <p>Page plan, price, timeline, and exactly what is included. You review and approve before any payment.</p>
+        </li>
+        <li data-reveal>
+          <span class="step-num">3</span>
+          <h3>Design and build</h3>
+          <p>You see a working version on a real link, comment on it, and we adjust before going further.</p>
+        </li>
+        <li data-reveal>
+          <span class="step-num">4</span>
+          <h3>Handover and training</h3>
+          <p>Live on your domain, with an Arabic admin panel and a 30-minute walkthrough so you can edit it yourself.</p>
+        </li>
+      </ol>
+
+      <p class="pay-note" data-reveal>Payment is staged, and the schedule is written into the proposal before we start.</p>
+    </div>
+  </section>
+
+  <!-- ======================= REVIEWS ======================= -->
+  <section class="section section-alt" id="reviews">
+    <div class="wrap">
+      <header class="section-head" data-reveal>
+        <p class="kicker">Client reviews</p>
+        <h2>What clients say after handover</h2>
+        <p class="section-sub">Every review here is from a client we actually worked with.</p>
+      </header>
+
+      <div class="reviews">
+        <figure class="review is-empty" data-reveal>
+          <figcaption><span class="avatar" aria-hidden="true">?</span><span><strong>[ Client name ]</strong><span class="role">[ Business type ]</span></span></figcaption>
+          <blockquote>[ Review here: a line or two about the result they got ]</blockquote>
+        </figure>
+        <figure class="review is-empty" data-reveal>
+          <figcaption><span class="avatar" aria-hidden="true">?</span><span><strong>[ Client name ]</strong><span class="role">[ Business type ]</span></span></figcaption>
+          <blockquote>[ Review here: a line or two about the result they got ]</blockquote>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= FAQ ======================= -->
+  <section class="section" id="faq">
+    <div class="wrap wrap-narrow">
+      <header class="section-head" data-reveal>
+        <p class="kicker">FAQ</p>
+        <h2>What people ask before we start</h2>
+      </header>
+
+      <div class="faq">
+        <details data-reveal>
+          <summary>How long does a website take?</summary>
+          <p>It depends on scope: a landing page is the quickest, a store the longest. The timeline is written in the proposal before you pay, and agreed from the start.</p>
+        </details>
+        <details data-reveal>
+          <summary>How much exactly?</summary>
+          <p>Every package has a listed price above. If you need something bigger or different, we write a custom quote based on pages and content.</p>
+        </details>
+        <details data-reveal>
+          <summary>Can I edit the content myself after handover?</summary>
+          <p>Yes. The site comes with an Arabic admin panel for text, images and products, and we walk you through it before handover.</p>
+        </details>
+        <details data-reveal>
+          <summary>Do you handle hosting and the domain, or do I?</summary>
+          <p>We register them in your name, and you renew directly with the provider. That way the site is fully yours and tied to nobody else.</p>
+        </details>
+        <details data-reveal>
+          <summary>What if I do not like the design?</summary>
+          <p>You see the design on a link before the full build, and we revise it until it fits.</p>
+        </details>
+        <details data-reveal>
+          <summary>Will the site show up on Google?</summary>
+          <p>We set the basics: titles and descriptions for every page, a sitemap, and Google Search Console. Ranking itself takes time and ongoing content.</p>
+        </details>
+        <details data-reveal>
+          <summary>Do you work outside Ismailia?</summary>
+          <p>Yes, we work remotely with anyone in Egypt. WhatsApp messages and online calls.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= CTA ======================= -->
+  <section class="cta-final">
+    <div class="wrap cta-inner">
+      <div>
+        <h2>Tell us what you do,<br>and we will tell you what your site should do.</h2>
+        <p>One WhatsApp message with your business and the kind of site you need is enough to start.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary btn-lg" data-wa="Hi Promtech, I want to build a website. My business: ... and the kind of site I need: ..." href="https://wa.me/201021875669">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg>
+          Start on WhatsApp
+        </a>
+        <a class="btn btn-ghost btn-lg" data-tel data-tel-text="local" href="tel:+201021875669" dir="ltr">0102 187 5669</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <img class="footer-logo" src="../assets/img/logo.png" width="56" height="56" alt="Promtech" loading="lazy">
+      <span class="brand-name">Promtech</span>
+      <p>Web design and development for companies and small businesses.<br>Ismailia, Egypt · working across Egypt.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer links">
+      <a href="#services">Packages</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="footer-contact">
+      <a data-tel data-tel-text="display" href="tel:+201021875669" dir="ltr">+20 102 187 5669</a>
+      <a data-mail href="mailto:ahmed.samaha212@gmail.com">ahmed.samaha212@gmail.com</a>
+      <a data-wa="Hi Promtech, I would like details and pricing for a website" href="https://wa.me/201021875669">WhatsApp</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span id="year">2026</span> Promtech. All rights reserved.</span>
+    <span class="footer-made">This site was built by us.</span>
+  </div>
+</footer>
+
+<div class="mobile-bar" aria-label="Quick contact">
+  <a class="mb-wa" data-wa="Hi Promtech, I want to build a website. My business: ..." href="https://wa.me/201021875669">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg>
+    WhatsApp
+  </a>
+  <a class="mb-call" data-tel href="tel:+201021875669">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 2h3l1.6 4-2 1.4a12 12 0 0 0 5.4 5.4l1.4-2 4 1.6v3a2.6 2.6 0 0 1-2.9 2.6A16.4 16.4 0 0 1 4 4.9 2.6 2.6 0 0 1 6.6 2Z"/></svg>
+    Call
+  </a>
+</div>
+
+<script src="../assets/js/config.js" defer></script>
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

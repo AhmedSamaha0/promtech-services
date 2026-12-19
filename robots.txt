@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# غيّر example.com لدومينك بعد النشر
+Sitemap: https://example.com/sitemap.xml
