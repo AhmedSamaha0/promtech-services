@@ -1,179 +1,191 @@
-# Promtech · موقع الخدمات
+<div dir="rtl">
 
-موقع ثابت (HTML + CSS + JS) من غير أي build step. ترفعه زي ما هو على Vercel أو Netlify أو أي هوستنج، ويشتغل على طول.
+# Promtech · موقع الخدمة
 
----
+**برومتيك** بتصمم وتبني مواقع إلكترونية للشركات والمشاريع الصغيرة في مصر: صفحة هبوط، موقع تعريفي، أو متجر أونلاين.
 
-## ١) إيه اللي في الفولدر
+الريبو ده هو الكود المصدري لموقع الخدمة نفسه. مكتوب HTML و CSS و JavaScript على بعض، من غير framework ومن غير build step: الملفات زي ما هي وبتشتغل.
 
-```
-index.html              النسخة العربي (الصفحة كلها)
-en/index.html           النسخة الإنجليزي (نفس الصفحة مترجمة)
-assets/css/styles.css   التصميم
-assets/js/config.js     ← الأسعار والأرقام (المكان الوحيد اللي تعدّل منه)
-assets/js/main.js       شغل بسيط: الأسعار، روابط واتساب، قائمة الموبايل
-assets/fonts/           خط IBM Plex Sans Arabic (مستضاف معاك، مفيش أي طلب لخارج الموقع)
-assets/img/             اللوجو + الأيقونات + صورة المشاركة (og-image)
-site.webmanifest        بيانات الموقع للموبايل
-robots.txt / sitemap.xml
-```
-
-مفيش أي مكتبة خارجية، ولا خطوط من جوجل، ولا صور كبيرة. الصفحة كلها بتفتح من غير أي طلب لسيرفر تاني.
+![لقطة من الموقع](screenshot.png)
 
 ---
 
-## ٢) النشر (١٠ دقايق)
+## اللغتين
 
-**Vercel (الأسهل):**
-1. ادخل vercel.com → Add New → Project → Deploy من غير Git، أو اسحب الفولدر في "Vercel Drop".
-2. اختار الفولدر ده زي ما هو (index.html في الجذر).
-3. بعد ما يطلع اللينك، اربطه بدومينك من Settings → Domains.
+في نسختين كاملتين، كل واحدة صفحة لوحدها:
 
-**Netlify:** نفس الفكرة، اسحب الفولدر على app.netlify.com/drop.
-
-**أي هوستنج عادي (cPanel / Hostinger):** ارفع محتويات الفولدر جوه `public_html`.
-
-بعد النشر، غيّر `example.com` في الأماكن دي لدومينك الحقيقي:
-- `index.html` و `en/index.html`: `canonical`، `og:url`، `og:image`، `twitter:image`، و`url` جوه الـ JSON-LD، ولينكات الـ `hreflang`
-- `robots.txt` و`sitemap.xml`
-
-لازم ترفع الفولدر كله زي ما هو، بما فيه فولدر `en/` — من غيره النسخة الإنجليزي مش هتشتغل.
-
----
-
-## ٣) الأسعار والأرقام
-
-كلها في ملف واحد: `assets/js/config.js`
-
-```js
-prices: {
-  landing:     "5,000",   // صفحة هبوط
-  company:     "8,000",   // موقع تعريفي (٥ صفحات)
-  store:       "15,000",  // متجر أونلاين
-  maintenance: "600",     // صيانة شهرية
-  offer:       "4,000"    // عرض أول ٣ عملاء
-}
-```
-
-- غيّر الرقم في مكان واحد، وهيتغير في كل حتة في الموقع (الهيرو، الكروت، بلوك العرض).
-- عرض أول ٣ عملاء: خلّي `launchOffer.enabled = false` وهيختفي البلوك بالكامل من الموقع. لو عايز تشيله نهائي، امسح `<section class="offer">` من `index.html`.
-- رقم واتساب والعملة كمان في نفس الملف.
-
----
-
-## ٤) اللغتين: عربي وإنجليزي
-
-الموقع نسختين كاملتين، كل واحدة صفحة HTML لوحدها:
-
-| اللينك | اللغة | الاتجاه |
+| اللغة | الملف | الاتجاه |
 |---|---|---|
-| `/` | عربي | RTL |
-| `/en/` | إنجليزي | LTR |
+| عربي | `index.html` | `dir=rtl` |
+| إنجليزي | `en/index.html` | `dir=ltr` |
 
-**إزاي الموقع بيختار اللغة؟** السكربت الصغير اللي في `<head>` في الصفحتين بيشتغل قبل أي حاجة تظهر على الشاشة، وبيرتب الخطوات كده:
+مفيش ترجمة وقت التشغيل ولا ملفات ترجمة منفصلة. كل نسخة مكتوبة بنصوصها جوه الـ HTML بتاعها، والتصميم ملف واحد مشترك.
 
-1. لو الزائر اختار لغة بنفسه قبل كده (من زرار اللغة في الهيدر) → بيفضل عليها للأبد، والتحديد التلقائي مش بيغيّرها.
-2. لو مفيش اختيار → لو لغة المتصفح عربي → عربي على طول من غير أي انتظار.
-3. لو لغة المتصفح مش عربي → بيسأل على بلد الزائر (خدمة ipwho.is، ولو فشلت ipapi.co) بمهلة ٠.٩ ثانية كحد أقصى:
-   - بلد عربي → النسخة العربي.
-   - أي بلد تاني → النسخة الإنجليزي.
-4. لو السؤال فشل أو خد وقت → بيمشي على لغة المتصفح، ولو مش واضحة → إنجليزي.
+**إزاي الزائر بيتحدد له لغة؟** بالترتيب ده، والكود كله سكربت صغير جوه `<head>`:
 
-الصفحة بتفضل مستخبية (بس الخلفية الغامقة ظاهرة) لحد ما اللغة تتحدد، فمفيش وميض بلغة غلط. لو الجافاسكريبت مقفول، الصفحة بتظهر عادي بالنسخة اللي اتفتحت.
+1. **اختيار يدوي**: لو الزائر داس على زرار اللغة قبل كده، الاختيار محفوظ في `localStorage` باسم `promtech_lang`، وبيغلب أي حاجة تانية على طول من أول زيارة جاية.
+2. **لغة المتصفح عربي**: يفتح العربي على طول، من غير انتظار ولا طلب خارجي.
+3. **لغة المتصفح مش عربي**: بيسأل على بلد الزائر من `ipwho.is`، ولو فشلت من `ipapi.co`، بمهلة ٠.٩ ثانية. بلد عربي → العربي. غير كده → الإنجليزي.
+4. **لو الخدمتين وقعوا أو اتأخروا**: بيمشي على لغة المتصفح.
+5. في كل الحالات الصفحة بتظهر بعد ١.٨ ثانية كحد أقصى، حتى لو السكربت اتعلق.
 
-**قائمة الدول اللي بتتحول للعربي** موجودة في `index.html` و `en/index.html` جوه السكربت اللي في `<head>`، في السطر اللي فيه `ARABIC=[...]`. لو عايز تضيف أو تشيل بلد، عدّلها في الملفين (لازم تتطابق).
+**مفيش وميض بلغة غلط:** الصفحة مستخبية لحد ما اللغة تتحدد، وبتظهر لما وسم `html` ياخد كلاس `lang-ready`. ولو الجافاسكريبت مقفول عند الزائر، `<noscript>` بيوريها على طول.
 
-**الأسعار وبيانات التواصل** في `assets/js/config.js` بس، وبتتطبق على النسختين. العملة بتتكتب `ج.م` في العربي و `EGP` في الإنجليزي، والسعر نفسه في الاتنين.
+التحديد التلقائي بيتحفظ للجلسة بس في `sessionStorage` باسم `promtech_lang_auto`، عشان ميعملش طلب شبكة مع كل صفحة.
 
-**الترجمة** نص ثابت في الملفين. لو عدّلت جملة في العربي، عدّل مقابلها في `en/index.html` (وابحث عن نفس المكان بالكلاسات، مش بالنص).
+اللي بيتغير مع اللغة: النصوص، و`dir` و `lang`، ورمز العملة (`ج.م` / `EGP`). اللي مش بيتغير: التصميم في `assets/css/styles.css` واحد للاتنين، والأسعار نفس الأرقام.
 
-**السيو لكل لغة:** كل صفحة ليها `title` و`description` و`og:` خاصة بيها، ومعاهم `hreflang` للنسختين، و`sitemap.xml` فيه اللينكين.
-
----
-
-## ٥) اللوجو
-
-اللوجو الحقيقي بقى في الموقع في الهيدر والفوتر وكارت المتجر، ومعاه كل الأيقونات:
-
-```
-assets/img/logo.png            256×256 (خلفية شفافة) — الهيدر والفوتر والكروت
-assets/img/logo-128.png        128×128
-assets/img/favicon.ico         أيقونة المتصفح (16/32/48)
-assets/img/favicon-16/32/48.png
-assets/img/apple-touch-icon.png 180×180 (خلفية غامقة)
-assets/img/icon-192.png, icon-512.png   أيقونات الموبايل (PWA)
-assets/img/og-image.png        1200×630 — الصورة اللي بتظهر لما حد يشارك اللينك
-```
-
-لو غيّرت اللوجو بعدين: حط الصورة الجديدة بنفس الأسماء (مربعة، ٢٥٦×٢٥٦ على الأقل، خلفية شفافة)، وبدّل `og-image.png` بصورة ١٢٠٠×٦٣٠. مفيش أي كود محتاج يتغير.
+كل صفحة ليها `title` و `description` و `canonical` و Open Graph خاصين بيها، وفي `<link rel="alternate" hreflang>` بيربط العربي بالإنجليزي والعكس ومعاهم `x-default`، عشان جوجل يعرف إنهم نسختين لنفس المحتوى.
 
 ---
 
-## ٦) الأماكن الفاضية (لازم تتملّى قبل النشر)
+## قسم "شغلنا"
 
-قسم "شغلنا" فيه تلات مشاريع حقيقية: **Promtech Store** (متجر أونلاين شغّال على النت)، **eledara** (نظام محاسبة على ويندوز)، و**Market** (واجهة متجر محلية). مفيش أي كارت فاضي.
+تلات مشاريع حقيقية، وكل كارت مكتوب عليه حالته الحقيقية من غير تجميل:
 
-اللي لسه محتاج منك: كارتين "آراء العملاء" بس.
+| المشروع | إيه هو | حالته |
+|---|---|---|
+| **Promtech Store** | متجر أزياء أونلاين عربي/إنجليزي بلوحة إدارة، والطلب بيكمل على واتساب | لايف على النت |
+| **eledara** | نظام محاسبة ومخزون: خزائن، عملاء، موردين، فواتير مبيعات ومشتريات، مرتجعات، وجرد | تطبيق ويندوز، مش على النت |
+| **Market** | واجهة متجر بقالة إنجليزي بالسلة والتصنيفات | نسخة محلية، مش منشورة |
 
-| المكان | إيه اللي تحطه |
+كل كارت فيه صورتين من الشغل الحقيقي: واحدة ظاهرة، والتانية بتظهر لما تقف بالماوس. الصور في `assets/img/work-*.jpg`، مقصوصة على محتوى الشاشة بس من غير أي شريط متصفح أو نافذة.
+
+---
+
+## تشغيله محليًا
+
+الموقع ملفات ثابتة، تقدر تفتح `index.html` بالدبل كليك وهو شغال. الأفضل تشغله على سيرفر محلي عشان تحديد البلد يشتغل زي ما هو على النت:
+
+<pre dir="ltr"><code>python3 -m http.server 8000</code></pre>
+
+أو لو عندك Node:
+
+<pre dir="ltr"><code>npx serve .</code></pre>
+
+وبعدين افتح `http://localhost:8000`.
+
+---
+
+## النشر
+
+مفيش build ولا dependencies ولا خطوة تجهيز. الفولدر زي ما هو هو الموقع.
+
+**Vercel:** New Project → اختار الريبو → Framework Preset: `Other` → Build Command: سيبها فاضية → Output Directory: `.` → Deploy.
+
+**Netlify:** إما تسحب الفولدر على `app.netlify.com/drop`، أو تربط الريبو وتخلي Build Command فاضية و Publish directory `.`.
+
+حاجات لازم تتأكد منها:
+
+- فولدر `en/` لازم يترفع مع الـ root، وإلا اللينك الإنجليزي هيبوظ.
+- لو الريبو جواه فولدر أب، خلي **Root Directory** في Vercel أو Netlify على الفولدر اللي فيه `index.html`.
+- الدومين لسه مش متحدد. الكود فيه `example.com` كعلامة مؤقتة في ٨ أماكن في كل صفحة (canonical و Open Graph و JSON-LD)، وكمان في `sitemap.xml` و `robots.txt`. دي مش لينكات حقيقية، ولازم تتغيّر قبل ما الموقع يبقى لايف: استبدل `example.com` بالدومين الحقيقي في الملفات دي كلها.
+
+---
+
+## التعديل
+
+### الأسعار وبيانات التواصل
+
+كلها في ملف واحد: `assets/js/config.js`. مش محتاج تلمس HTML خالص، والتغيير بيتطبق على العربي والإنجليزي مع بعض.
+
+| المفتاح | إيه ده |
 |---|---|
-| كارتين "آراء العملاء" | رأي مكتوب من العميل، اسمه، ونوع نشاطه |
+| `prices.landing` | سعر صفحة الهبوط |
+| `prices.company` | سعر الموقع التعريفي (٥ صفحات) |
+| `prices.store` | سعر المتجر |
+| `prices.maintenance` | الصيانة الشهرية |
+| `prices.offer` | سعر عرض أول ٣ عملاء |
+| `launchOffer.enabled` | `false` بيشيل بلوك العرض من الموقع بالكامل |
+| `whatsappNumber` | رقم الواتساب بالصيغة الدولية، من غير + ومن غير مسافات |
+| `phone` / `phoneDisplay` / `phoneLocal` | نفس الرقم بأشكاله في اللينكات والزرار والفوتر |
+| `email` | الإيميل |
+| `currency` | رمز العملة في اللغتين |
+| `defaultWhatsappMessage` | الرسالة اللي بتتكتب لوحدها في واتساب |
 
-طريقة التعديل: افتح `index.html` وابحث عن `[ اسم العميل ]`. لو مش عندك رأي مكتوب لسه، سيب المكان زي ما هو أو امسح سكشن `.reviews` بالكامل — أحسن من رأي متألّف.
+الأسعار أرقام واحدة للغتين، اللي بيتغير شكل العملة بس.
 
-**لما تنشر Market على لينك:** في كارت Market في `index.html`، بدّل السطر:
+### الصور
 
-```html
-<span class="work-link work-link--muted">مش منشور على النت · شغّال محليًا</span>
-```
+كلها في `assets/img/` بأسماء ومقاسات ثابتة. تبدّل صورة بإنك تحط صورة جديدة بنفس الاسم ونفس المقاس، ومش بتلمس كود:
 
-بـ:
-
-```html
-<a class="work-link work-link--live" href="https://اللينك-بتاعك" target="_blank" rel="noopener noreferrer">زيارة الموقع</a>
-```
-
-وبدّل بادج `<span class="work-badge">نسخة محلية</span>` بـ `<span class="work-badge work-badge--live">لايف</span>`.
-
-**صور المشاريع:** كل كارت فيه صورتين حقيقيتين من الشغل نفسه، مقصوصين على محتوى الصفحة بس (من غير شريط المتصفح ولا التاسك بار):
-
-| المشروع | الصورة الأساسية | الصورة اللي بتظهر عند الوقوف بالماوس |
+| الملف | المقاس | فين بيظهر |
 |---|---|---|
-| Promtech Store | `assets/img/work-store-1.jpg` | `work-store-2.jpg` |
-| eledara | `work-eledara-1.jpg` | `work-eledara-2.jpg` |
-| Market | `work-market-1.jpg` | `work-market-2.jpg` |
+| `logo.png` | 256x256 | اللوجو في الهيدر والفوتر |
+| `logo-128.png` | 128x128 | نسخة أصغر |
+| `og-image.png` | 1200x630 | الصورة اللي بتظهر لما اللينك يتشارك |
+| `work-store-1.jpg` / `work-store-2.jpg` | 1270x600 | كارت Promtech Store |
+| `work-eledara-1.jpg` / `work-eledara-2.jpg` | 1270x600 | كارت eledara |
+| `work-market-1.jpg` / `work-market-2.jpg` | 1270x600 | كارت Market |
+| `favicon.ico` + `favicon-16/32/48.png` + `icon-192/512.png` | — | أيقونات التاب والموبايل |
 
-كلهم ١٢٧٠×٦٠٠. لو حبيت تبدّل صورة، حط صورة بنفس المقاس وبنفس الاسم — مش محتاج تلمس الكود.
+### الآراء
 
-**لو حبيت تضيف مشروع رابع:** انسخ أي `<article class="work-card">` كاملة، وغيّر النصوص والصور:
+سكشن `.reviews` فيه كارتين فاضيين مكتوب فيهم `[ اسم العميل ]`. عشان تحط رأي حقيقي: امسح كلاس `is-empty` من وسم `figure` اللي عليه كلاس `review`، واملا الاسم ونوع النشاط والرأي. نفس الحاجة في `index.html` و `en/index.html`.
 
-```html
-<div class="work-thumb work-thumb--shot">
-  <span class="work-badge">نسخة محلية</span>
-  <img class="shot" src="assets/img/work-new-1.jpg" width="1280" height="600" alt="..." loading="lazy" decoding="async">
-  <img class="shot shot-alt" src="assets/img/work-new-2.jpg" width="1280" height="600" alt="" aria-hidden="true" loading="lazy" decoding="async">
+ولو لسه مفيش آراء حقيقية، امسح عنصر `reviews` كله من النسختين. أنضف من إنه يفضل فاضي.
+
+### إضافة مشروع رابع
+
+انسخ عنصر `article` كامل اللي عليه كلاس `work-card` في `index.html`، وغيّر الصور والنصوص، واعمل نفس الحاجة في النسخة الإنجليزي. الصور الجديدة تحطها في `assets/img/` بنفس مقاس 1270x600.
+
+---
+
+## شكل الملفات
+
+<pre dir="ltr"><code>.
+├── index.html              الصفحة العربية (RTL) وكل نصوصها
+├── en/index.html           الصفحة الإنجليزية (LTR)
+├── screenshot.png          الصورة اللي فوق في الـ README
+├── assets/
+│   ├── css/styles.css      كل التصميم، ملف واحد للغتين
+│   ├── js/config.js        الأسعار وبيانات التواصل، الملف الوحيد اللي تعدّل منه
+│   ├── js/main.js          واتساب، زرار اللغة، القوائم، الحركات
+│   ├── fonts/              IBM Plex Sans Arabic + لاتيني، مستضافة محليًا
+│   └── img/                اللوجو، الأيقونات، صورة المشاركة، وصور المشاريع
+├── site.webmanifest        بيانات الموقع لما يتضاف على شاشة الموبايل
+├── robots.txt              تعليمات محركات البحث
+└── sitemap.xml             خريطة الموقع</code></pre>
+
+---
+
+## اللي محتاج يتحدد
+
+- **الدومين الحقيقي** بدل `example.com`: ٨ أماكن في كل صفحة، وكمان `sitemap.xml` و `robots.txt`.
+- **رأيين عملاء حقيقيين**، أو مسح سكشن الآراء بالكامل.
+- **لينك Market** لو هينشر، عشان يتحول من "نسخة محلية" لـ "لايف".
+- **الترخيص**: لسه مش محدد. لو الكود هيبقى مفتوح، اختار ترخيص (MIT أو Apache-2.0 مثلاً) وحدده هنا. لو مش مفتوح، اكتب "كل الحقوق محفوظة" وسيب الريبو من غير ملف ترخيص.
+
+---
+
+## التواصل
+
+- واتساب / تليفون: [<bdi>+20 102 187 5669</bdi>](https://wa.me/201021875669)
+- إيميل: [ahmed.samaha212@gmail.com](mailto:ahmed.samaha212@gmail.com)
+- الإسماعيلية، مصر
+
 </div>
-```
 
 ---
 
-## ٧) قبل النشر: تشيك ليست
+## English
 
-- [ ] الأسعار صح في `config.js`
-- [ ] `example.com` اتغيّر لدومينك في كل الأماكن اللي فوق
-- [ ] كارتين الآراء اتملّوا أو اتشالوا (في النسختين)
-- [ ] جرّبت زرار اللغة في الهيدر، وجرّبت تفتح `/en/` مباشرة
-- [ ] عدّلت `example.com` في `en/index.html` كمان
-- [ ] لينك Promtech Store بيفتح صح: https://brand-store-ochre.vercel.app
-- [ ] جرّبت زرار واتساب من الموبايل ورسالته بتوصل صح
-- [ ] جرّبت الموقع على موبايل حقيقي (مش بس المتصفح)
-- [ ] لو عايز Google Analytics، ضيف السكربت قبل `</body>`
+**Promtech** designs and builds websites for companies and small businesses in Egypt: landing pages, company sites and online stores. This repository is the source of the Promtech service website itself — hand-written HTML, CSS and JavaScript, with no framework and no build step.
 
----
+**Two full languages.** Arabic at `/` (RTL) and English at `/en/` (LTR), each a complete page with its own copy, SEO tags and Open Graph data, linked by `hreflang`. A manual language choice is stored in `localStorage` and always wins. Otherwise the browser language decides; if that is not Arabic, the page asks a geo API for the visitor's country (Arabic countries get Arabic) with a 0.9s timeout and falls back to the browser language. The page stays hidden until the language is settled, so there is no flash of the wrong one.
 
-## ٨) ملاحظات
+**Work section.** Three real projects, each labelled with its honest status: Promtech Store (live), eledara (Windows desktop app, not online), Market (local build, not published). Each card shows two real screenshots, the second on hover.
 
-- الموقع RTL بالكامل (`dir="rtl"`)، والخط IBM Plex Sans Arabic مستضاف محلياً.
-- مفيش صور فوتوغرافية في الصفحة: كروت المشاريع رسومات CSS + اللوجو، فالصفحة خفيفة (حوالي ٣٠٠ كيلوبايت مع الخطوط واللوجو).
-- الأنيميشن بيتوقف تلقائياً لو المستخدم مفعّل "تقليل الحركة" في نظامه.
-- الألوان كلها متغيرات في أول `styles.css` تحت `:root` (اللون الأساسي `--accent`).
+**Run it.** Static files, no dependencies:
+
+<pre dir="ltr"><code>python3 -m http.server 8000</code></pre>
+
+Then open `http://localhost:8000`. Opening `index.html` directly also works.
+
+**Deploy it.** Drag the folder into Vercel or Netlify: framework preset `Other`, no build command, output directory `.`. Keep the `en/` folder at the root.
+
+**Edit it.** Prices and contact details all live in `assets/js/config.js` and apply to both languages. Images live in `assets/img/` under fixed names and sizes; replace a file with one of the same name and size and no code changes are needed. Testimonials are the two `.review` figures in each HTML file.
+
+**Before going live.** Replace the `example.com` placeholders (canonical, Open Graph, JSON-LD, `sitemap.xml`, `robots.txt`) with the real domain, and either fill or remove the testimonial slots.
+
+**Licence.** To be chosen by the owner.
