@@ -1,8 +1,8 @@
 /* ============================================================
    Promtech · main.js
-   أقل جافاسكريبت ممكن: تعبئة الأسعار وبيانات التواصل، روابط واتساب،
+   أقل جافاسكريبت ممكن: تعبئة بيانات التواصل والعملة، روابط واتساب،
    قائمة الموبايل، وظهور تدريجي للأقسام. الصفحة شغالة وكاملة حتى لو
-   الملف ده ما اتحمّلش (الأسعار المكتوبة في HTML هي القيم الاحتياطية).
+   الملف ده ما اتحمّلش (بيانات التواصل المكتوبة في HTML هي القيم الاحتياطية).
    ============================================================ */
 (function () {
   "use strict";
@@ -24,12 +24,7 @@
     ? { open: "Open menu", close: "Close menu" }
     : { open: "فتح القائمة", close: "إغلاق القائمة" };
 
-  /* ---------- ١) الأسعار والعملة ---------- */
-  document.querySelectorAll("[data-price]").forEach(function (el) {
-    var key = el.getAttribute("data-price");
-    var val = cfg.prices && cfg.prices[key];
-    if (val) el.textContent = val;
-  });
+  /* ---------- ١) العملة (نافذة طلب الباقة) ---------- */
   var currency = pick(cfg.currency);
   if (currency) {
     document.querySelectorAll("[data-currency]").forEach(function (el) {
@@ -69,6 +64,120 @@
   if (cfg.launchOffer && cfg.launchOffer.enabled === false) {
     var offerBlock = document.getElementById("offer");
     if (offerBlock) offerBlock.remove();
+  }
+
+  /* ---------- ٤.٤) لينك البورتفوليو: بيظهر بس لو محطوط في config.js ---------- */
+  var portfolio = String(cfg.portfolio || "").trim();
+  document.querySelectorAll("[data-portfolio]").forEach(function (a) {
+    if (!portfolio) { a.remove(); return; }
+    a.setAttribute("href", portfolio);
+    a.setAttribute("target", "_blank");
+    a.setAttribute("rel", "noopener noreferrer");
+    a.removeAttribute("hidden");
+  });
+
+  /* ---------- ٤.٥) المشاريع بتتبني من projects.js ---------- */
+  var grid = document.getElementById("workGrid");
+  var projects = window.PROMTECH_PROJECTS;
+  if (grid && Array.isArray(projects)) {
+    var assetBase = LANG === "en" ? "../" : "";
+    grid.textContent = "";
+
+    projects.forEach(function (p) {
+      if (!p || !p.title) return;
+
+      var card = document.createElement("article");
+      card.className = "wcard";
+      card.setAttribute("data-reveal", "");
+
+      /* التاب اللي فوق */
+      var tab = document.createElement("span");
+      tab.className = "wcard-tab";
+      tab.textContent = pick(p.category) || pick(p.status) || "";
+      card.appendChild(tab);
+
+      /* الصور */
+      var media = document.createElement("div");
+      media.className = "wcard-media";
+      var imgs = p.images || [];
+      imgs.slice(0, 2).forEach(function (src, i) {
+        if (!src) return;
+        var img = document.createElement("img");
+        img.className = i === 0 ? "shot" : "shot shot-alt";
+        img.src = assetBase + src;
+        img.alt = i === 0 ? p.title : "";
+        if (i > 0) img.setAttribute("aria-hidden", "true");
+        img.loading = "lazy";
+        img.decoding = "async";
+        media.appendChild(img);
+      });
+      card.appendChild(media);
+
+      /* الاسم + الحالة */
+      var head = document.createElement("div");
+      head.className = "wcard-head";
+      var h3 = document.createElement("h3");
+      h3.textContent = p.title;
+      head.appendChild(h3);
+      var status = pick(p.status);
+      if (status) {
+        var pill = document.createElement("span");
+        pill.className = "wcard-pill" + (p.link ? " is-live" : "");
+        pill.textContent = status;
+        head.appendChild(pill);
+      }
+      card.appendChild(head);
+
+      /* الوصف */
+      var desc = pick(p.summary);
+      if (desc) {
+        var dp = document.createElement("p");
+        dp.className = "wcard-desc";
+        dp.textContent = desc;
+        card.appendChild(dp);
+      }
+
+      /* التاجات */
+      var tags = p.tags ? pick(p.tags) : null;
+      if (tags && tags.length) {
+        var ul = document.createElement("ul");
+        ul.className = "wcard-tags";
+        tags.forEach(function (t) {
+          if (!t) return;
+          var li = document.createElement("li");
+          li.textContent = t;
+          ul.appendChild(li);
+        });
+        card.appendChild(ul);
+      }
+
+      /* الزرار */
+      var label = pick(p.cta) || (p.link ? "زيارة الموقع" : "");
+      if (label) {
+        var cta;
+        if (p.link) {
+          cta = document.createElement("a");
+          cta.href = p.link;
+          cta.target = "_blank";
+          cta.rel = "noopener noreferrer";
+          cta.className = "wcard-btn";
+        } else {
+          cta = document.createElement("span");
+          cta.className = "wcard-btn is-muted";
+        }
+        cta.textContent = label;
+        if (p.link) {
+          var arrow = document.createElement("span");
+          arrow.className = "wcard-btn-arrow";
+          arrow.setAttribute("aria-hidden", "true");
+          arrow.textContent = "\u2197";
+          cta.appendChild(arrow);
+        }
+        card.appendChild(cta);
+      }
+
+      grid.appendChild(card);
+    });
   }
 
   /* ---------- ٥) اختيار اللغة بيفضل محفوظ ---------- */
@@ -137,7 +246,100 @@
     items.forEach(function (el) { io.observe(el); });
   }
 
-  /* ---------- ١٠) سنة الفوتر ---------- */
+  /* ---------- ١٠) نافذة طلب الباقة ---------- */
+  var modal = document.getElementById("planModal");
+  if (modal) {
+    var nameOut = document.getElementById("planModalName");
+    var detailsEl = document.getElementById("planDetails");
+    var priceEl = document.getElementById("planPrice");
+    var errEl = document.getElementById("planErr");
+    var planForm = document.getElementById("planForm");
+    var tpl = modal.getAttribute("data-wa-template") || "";
+    var currentPlan = "";
+    var lastFocus = null;
+
+    var openModal = function (plan, trigger) {
+      currentPlan = plan || "";
+      lastFocus = trigger || null;
+      if (nameOut) nameOut.textContent = currentPlan;
+      if (errEl) errEl.hidden = true;
+      modal.hidden = false;
+      document.body.classList.add("modal-open");
+      window.setTimeout(function () {
+        if (detailsEl) detailsEl.focus();
+      }, 80);
+    };
+
+    var closeModal = function () {
+      modal.hidden = true;
+      document.body.classList.remove("modal-open");
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    };
+
+    document.querySelectorAll("[data-plan]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        openModal(btn.getAttribute("data-plan"), btn);
+      });
+    });
+
+    modal.querySelectorAll("[data-close]").forEach(function (el) {
+      el.addEventListener("click", closeModal);
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !modal.hidden) closeModal();
+    });
+
+    if (planForm) {
+      planForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var details = (detailsEl && detailsEl.value ? detailsEl.value : "").trim();
+        var price = (priceEl && priceEl.value ? priceEl.value : "").trim();
+        if (!details) {
+          if (errEl) errEl.hidden = false;
+          if (detailsEl) detailsEl.focus();
+          return;
+        }
+        if (errEl) errEl.hidden = true;
+        var msg = tpl
+          .replace(/\{plan\}/g, currentPlan)
+          .replace(/\{details\}/g, details)
+          .replace(/\{price\}/g, price || "—");
+        if (!whatsapp) return;
+        window.open("https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+        closeModal();
+        planForm.reset();
+      });
+    }
+  }
+
+  /* ---------- ١٠.٥) الموك المصغر بيميل مع الماوس ---------- */
+  (function () {
+    var visual = document.querySelector(".hero-visual");
+    var mock = visual && visual.querySelector(".mock");
+    if (!mock) return;
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var frame = null;
+    visual.addEventListener("mousemove", function (e) {
+      var r = visual.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var px = (e.clientX - r.left) / r.width - 0.5;
+      var py = (e.clientY - r.top) / r.height - 0.5;
+      if (frame) cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(function () {
+        mock.style.transform =
+          "perspective(1100px) rotateY(" + (px * 8).toFixed(2) + "deg) rotateX(" +
+          (-py * 8).toFixed(2) + "deg)";
+      });
+    });
+    visual.addEventListener("mouseleave", function () {
+      if (frame) cancelAnimationFrame(frame);
+      mock.style.transform = "";
+    });
+  })();
+
+  /* ---------- ١١) سنة الفوتر ---------- */
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 })();

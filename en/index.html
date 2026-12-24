@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Promtech | Web design and development for businesses in Egypt</title>
+<title>Promtech | Web design and development for businesses</title>
 <meta name="description" content="Promtech designs and builds websites for companies and small businesses in Egypt: landing pages, company sites and online stores. Fast on mobile, and you edit the content yourself after handover.">
 <meta name="theme-color" content="#060A17">
 <meta name="robots" content="index, follow">
@@ -34,9 +34,9 @@
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
-<link rel="preload" href="../assets/fonts/ibmplex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/ibmplex-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="preload" href="../assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/opensans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>html{background:#080a0f}html:not(.lang-ready) body{visibility:hidden}</style>
 <noscript><style>html:not(.lang-ready) body{visibility:visible}</style></noscript>
 <script>(function(){
@@ -87,8 +87,7 @@
   "address": { "@type": "PostalAddress", "addressLocality": "Ismailia", "addressCountry": "EG" },
   "areaServed": { "@type": "Country", "name": "Egypt" },
   "knownLanguage": ["ar", "en"],
-  "knowsLanguage": ["ar", "en"],
-  "priceRange": "5000-15000 EGP"
+  "knowsLanguage": ["ar", "en"]
 }
 </script>
 </head>
@@ -133,7 +132,6 @@
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="dot"></span> Based in Ismailia · working across Egypt</p>
         <h1>A website that brings you clients,<br><span class="hl">and keeps working without you.</span></h1>
         <p class="lead">
           Promtech designs and builds websites for companies and small businesses: a landing page, a company site, or an online store.
@@ -167,10 +165,6 @@
             <div class="mock-lines"><span></span><span></span><span></span></div>
           </div>
         </div>
-        <div class="float-card float-price">
-          <span class="fc-label">Landing pages from</span>
-          <span class="fc-value"><span data-price="landing">[ price ]</span> <span data-currency>EGP</span></span>
-        </div>
       </div>
     </div>
 
@@ -191,14 +185,14 @@
       <header class="section-head" data-reveal>
         <p class="kicker">Packages</p>
         <h2>Three ways to start</h2>
-        <p class="section-sub">Every package is delivered live, with exactly what is and is not included written down. Prices are in Egyptian pounds.</p>
+        <p class="section-sub">Every package is delivered live, with exactly what is and is not included written down. We agree the price with you in the first message.</p>
       </header>
 
       <div class="cards">
-        <article class="card" data-reveal>
-          <h3>Landing page</h3>
-          <p class="card-sub">One page focused on a single goal: fill a form, call you, or buy.</p>
-          <p class="price">From <span data-price="landing">[ price ]</span> <span data-currency>EGP</span></p>
+
+        <article class="plan" style="--c:#9674D4;--cd:#6a4aa8" data-reveal>
+          <h3 class="plan-title">Landing page</h3>
+          <p class="plan-sub">One page focused on a single goal: fill a form, call you, or buy.</p>
           <ul class="ticks">
             <li>Design built for your business</li>
             <li>Sticky WhatsApp button</li>
@@ -207,15 +201,14 @@
             <li>Google Analytics connected</li>
             <li>Delivered on your domain</li>
           </ul>
-          <p class="card-note">Best for an ad campaign, a product launch, or a single service.</p>
-          <a class="btn btn-outline btn-block" data-wa="Hi Promtech, I am interested in the landing page package. Could you send details and pricing?" href="https://wa.me/201021875669">Request this package</a>
+          <p class="plan-note">Best for an ad campaign, a product launch, or a single service.</p>
+          <button type="button" class="plan-cta" data-plan="Landing page">Request this package</button>
         </article>
 
-        <article class="card card-featured" data-reveal>
-          <span class="tag">Most requested</span>
-          <h3>Company website</h3>
-          <p class="card-sub">Five pages that introduce your services and work, and build trust before the first call.</p>
-          <p class="price">From <span data-price="company">[ price ]</span> <span data-currency>EGP</span></p>
+        <article class="plan plan-featured" style="--c:#7f57c8;--cd:#54379b" data-reveal>
+          <span class="plan-tag">Most requested</span>
+          <h3 class="plan-title">Company website</h3>
+          <p class="plan-sub">Five pages that introduce your services and work, and build trust before the first call.</p>
           <ul class="ticks">
             <li>Home page + About</li>
             <li>Detailed services page</li>
@@ -224,14 +217,13 @@
             <li>Basic SEO setup</li>
             <li>Google Maps and social links</li>
           </ul>
-          <p class="card-note">Best for clinics, offices, contractors, and education centres.</p>
-          <a class="btn btn-primary btn-block" data-wa="Hi Promtech, I am interested in the company website package. Could you send details and pricing?" href="https://wa.me/201021875669">Request this package</a>
+          <p class="plan-note">Best for clinics, offices, contractors, and education centres.</p>
+          <button type="button" class="plan-cta" data-plan="Company website">Request this package</button>
         </article>
 
-        <article class="card" data-reveal>
-          <h3>Online store</h3>
-          <p class="card-sub">A full store with products, cart and checkout, and you manage the orders yourself.</p>
-          <p class="price">From <span data-price="store">[ price ]</span> <span data-currency>EGP</span></p>
+        <article class="plan" style="--c:#101356;--cd:#080a35" data-reveal>
+          <h3 class="plan-title">Online store</h3>
+          <p class="plan-sub">A full store with products, cart and checkout, and you manage the orders yourself.</p>
           <ul class="ticks">
             <li>Products, categories and photos</li>
             <li>Cart and checkout page</li>
@@ -240,9 +232,10 @@
             <li>Discount codes</li>
             <li>WhatsApp connected for enquiries</li>
           </ul>
-          <p class="card-note">Best for stores selling on Facebook that want a permanent home.</p>
-          <a class="btn btn-outline btn-block" data-wa="Hi Promtech, I am interested in the online store package. Could you send details and pricing?" href="https://wa.me/201021875669">Request this package</a>
+          <p class="plan-note">Best for stores selling on Facebook that want a permanent home.</p>
+          <button type="button" class="plan-cta" data-plan="Online store">Request this package</button>
         </article>
+
       </div>
 
       <p class="under-cards" data-reveal>No package fits? We write a custom quote based on pages and content.</p>
@@ -252,7 +245,6 @@
           <strong>Monthly maintenance</strong>
           <span>Backups, security updates, small edits, and someone to call when something breaks.</span>
         </div>
-        <p class="retainer-price"><span data-price="maintenance">600</span> EGP <span class="per">/ month</span></p>
         <a class="btn btn-outline" data-wa="Hi Promtech, I would like details about monthly maintenance." href="https://wa.me/201021875669">Ask about maintenance</a>
       </div>
 
@@ -275,20 +267,20 @@
     <div class="wrap offer-inner" data-reveal>
       <div class="offer-copy">
         <span class="offer-badge">Limited offer · first 3 clients</span>
-        <h2>First 3 clients: a landing page for <span class="nowrap"><span data-price="offer">4,000</span> <span data-currency>EGP</span></span></h2>
+        <h2>First 3 clients: a landing page for less</h2>
         <p>
-          Instead of the package price, the first 3 clients get the landing page for less, in exchange for two things only:
+          The first 3 clients get the landing page for less than the package price, in exchange for two things only:
           a written review after handover, and permission to show the work in our portfolio.
         </p>
         <ul class="offer-points">
           <li>Exactly the same work, not a cut-down version</li>
           <li>Your review is written after you receive and try it</li>
-          <li>Only for the first 3 clients; the listed prices apply after that</li>
+          <li>Only for the first 3 clients; the normal package price applies after that</li>
         </ul>
       </div>
       <div class="offer-cta">
-        <p class="offer-price"><span data-price="offer">4,000</span> <span data-currency>EGP</span></p>
-        <p class="offer-price-note">instead of <span data-price="landing">5,000</span> <span data-currency>EGP</span> · landing page</p>
+        <p class="offer-price">A special rate</p>
+        <p class="offer-price-note">for the landing page · first 3 clients only</p>
         <a class="btn btn-primary btn-lg btn-block" data-wa="Hi Promtech, I would like to claim a spot in the first 3 clients offer (landing page)." href="https://wa.me/201021875669">Claim a spot</a>
         <p class="offer-fine">For new clients. We confirm it in the first message.</p>
       </div>
@@ -321,49 +313,36 @@
         <p class="section-sub">Three projects built from scratch: a store with an admin panel, a full accounting system, and a fast storefront.</p>
       </header>
 
-      <div class="work-grid">
-        <article class="work-card" data-reveal>
-          <div class="work-thumb work-thumb--shot">
-            <span class="work-badge work-badge--live">Live</span>
-            <img class="shot" src="../assets/img/work-store-1.jpg" width="1270" height="600" alt="Promtech Store homepage with product categories" loading="lazy" decoding="async">
-            <img class="shot shot-alt" src="../assets/img/work-store-2.jpg" width="1270" height="600" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <div class="work-grid" id="workGrid"></div>
+    </div>
+  </section>
+
+  <!-- ======================= ABOUT ======================= -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-photo" data-reveal>
+          <img src="../assets/img/ahmed.jpg" alt="Ahmed Samaha, software engineer and founder of Promtech" width="800" height="1000" loading="lazy">
+        </div>
+        <div class="about-copy" data-reveal>
+          <p class="kicker">Who you'll work with</p>
+          <h2>I'm Ahmed Samaha, and I build these sites myself</h2>
+          <p class="about-role">Software engineer <span>·</span> Ismailia, Egypt</p>
+          <p>You talk to me on WhatsApp from the first message until the site is live. No agency in between, and nobody rewriting what you asked for.</p>
+          <p>Every project above is my own work, from the interface you see to the admin panel you run your products and orders from.</p>
+          <ul class="about-points">
+            <li>Plain words, no jargon, Arabic-first</li>
+            <li>Every step explained before you pay</li>
+            <li>After handover the site is yours, and you edit every word yourself</li>
+          </ul>
+          <div class="about-actions">
+          <a class="btn btn-primary" data-wa="Hi Ahmed, I'd like to talk about a website." href="https://wa.me/201021875669">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg>
+            Message me directly
+          </a>
+          <a class="btn btn-outline portfolio-link" data-portfolio hidden href="#" rel="noopener">Portfolio<span class="ext" aria-hidden="true">↗</span></a>
           </div>
-          <div class="work-body">
-            <h3>Promtech Store</h3>
-            <p>Online fashion store · Arabic and English</p>
-            <p class="work-note">Six categories, search and price filters, discounts and a cart, with orders finishing on WhatsApp. A full admin panel adds and edits products, categories and store settings without code.</p>
-            <a class="work-link work-link--live" href="https://brand-store-ochre.vercel.app" target="_blank" rel="noopener noreferrer">
-              Visit the site
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17 7 7M15 7H7v8"/></svg>
-            </a>
-          </div>
-        </article>
-        <article class="work-card" data-reveal>
-          <div class="work-thumb work-thumb--shot">
-            <span class="work-badge">Windows</span>
-            <img class="shot" src="../assets/img/work-eledara-1.jpg" width="1270" height="600" alt="Sales invoice screen in the eledara app with product name suggestions" loading="lazy" decoding="async">
-            <img class="shot shot-alt" src="../assets/img/work-eledara-2.jpg" width="1270" height="600" alt="" aria-hidden="true" loading="lazy" decoding="async">
-          </div>
-          <div class="work-body">
-            <h3>eledara</h3>
-            <p>Accounting and inventory · Windows app</p>
-            <p class="work-note">Eleven modules in one program: cash boxes, customers, suppliers, sales and purchase invoices with payment states, returns, and inventory with stock counts and a basket. The dashboard pulls each cash box movement and the customer and supplier balances into a single day view.</p>
-            <span class="work-link work-link--muted">Not online · runs on Windows</span>
-          </div>
-        </article>
-        <article class="work-card" data-reveal>
-          <div class="work-thumb work-thumb--shot">
-            <span class="work-badge">Local build</span>
-            <img class="shot" src="../assets/img/work-market-1.jpg" width="1270" height="600" alt="Market homepage with product categories" loading="lazy" decoding="async">
-            <img class="shot shot-alt" src="../assets/img/work-market-2.jpg" width="1270" height="600" alt="" aria-hidden="true" loading="lazy" decoding="async">
-          </div>
-          <div class="work-body">
-            <h3>Market</h3>
-            <p>Grocery and food store · English</p>
-            <p class="work-note">A light, fast English storefront: hero, five categories (vegetables, seafood, baking, beef, fruit), and a product grid with price and weight. The cart drawer buys or cancels each line on its own, and the total updates with every move.</p>
-            <span class="work-link work-link--muted">Not published · runs locally</span>
-          </div>
-        </article>
+        </div>
       </div>
     </div>
   </section>
@@ -404,28 +383,6 @@
     </div>
   </section>
 
-  <!-- ======================= REVIEWS ======================= -->
-  <section class="section section-alt" id="reviews">
-    <div class="wrap">
-      <header class="section-head" data-reveal>
-        <p class="kicker">Client reviews</p>
-        <h2>What clients say after handover</h2>
-        <p class="section-sub">Every review here is from a client we actually worked with.</p>
-      </header>
-
-      <div class="reviews">
-        <figure class="review is-empty" data-reveal>
-          <figcaption><span class="avatar" aria-hidden="true">?</span><span><strong>[ Client name ]</strong><span class="role">[ Business type ]</span></span></figcaption>
-          <blockquote>[ Review here: a line or two about the result they got ]</blockquote>
-        </figure>
-        <figure class="review is-empty" data-reveal>
-          <figcaption><span class="avatar" aria-hidden="true">?</span><span><strong>[ Client name ]</strong><span class="role">[ Business type ]</span></span></figcaption>
-          <blockquote>[ Review here: a line or two about the result they got ]</blockquote>
-        </figure>
-      </div>
-    </div>
-  </section>
-
   <!-- ======================= FAQ ======================= -->
   <section class="section" id="faq">
     <div class="wrap wrap-narrow">
@@ -441,7 +398,7 @@
         </details>
         <details data-reveal>
           <summary>How much exactly?</summary>
-          <p>Every package has a listed price above. If you need something bigger or different, we write a custom quote based on pages and content.</p>
+          <p>We set the price with you in the first message: we look at what you actually need and send you a written figure in US dollars before you start. If you need something bigger or different, we write a custom quote based on pages and content.</p>
         </details>
         <details data-reveal>
           <summary>Can I edit the content myself after handover?</summary>
@@ -458,10 +415,6 @@
         <details data-reveal>
           <summary>Will the site show up on Google?</summary>
           <p>We set the basics: titles and descriptions for every page, a sitemap, and Google Search Console. Ranking itself takes time and ongoing content.</p>
-        </details>
-        <details data-reveal>
-          <summary>Do you work outside Ismailia?</summary>
-          <p>Yes, we work remotely with anyone in Egypt. WhatsApp messages and online calls.</p>
         </details>
       </div>
     </div>
@@ -522,7 +475,34 @@
   </a>
 </div>
 
+
+<div class="plan-modal" id="planModal" hidden data-wa-template="Hi Promtech, I would like to order the {plan} package.&#10;&#10;What I need:&#10;{details}&#10;&#10;The price I have in mind: {price} USD">
+  <div class="plan-modal-back" data-close></div>
+  <div class="plan-modal-box" role="dialog" aria-modal="true" aria-labelledby="planModalTitle">
+    <button type="button" class="plan-modal-x" data-close aria-label="Close">&times;</button>
+    <h3 class="plan-modal-title" id="planModalTitle">Request the <span id="planModalName"></span> package</h3>
+    <p class="plan-modal-sub">Tell us what you need and the price you have in mind. The request goes straight to WhatsApp.</p>
+    <form id="planForm" novalidate>
+      <label class="plan-field">
+        <span>What you need</span>
+        <textarea id="planDetails" rows="4" placeholder="Example: a dental clinic in Ismailia, five pages and an appointment booking page."></textarea>
+      </label>
+      <label class="plan-field">
+        <span>The price you have in mind <em>(in US dollars)</em></span>
+        <div class="plan-price-input">
+          <input id="planPrice" type="number" inputmode="numeric" min="0" step="100" placeholder="Example: 300">
+          <span data-currency>USD</span>
+        </div>
+      </label>
+      <p class="plan-modal-hint">It is not a final price. We go through it with you and fit it to what the work actually needs.</p>
+      <p class="plan-modal-err" id="planErr" hidden>Please write what you need first.</p>
+      <button type="submit" class="btn btn-primary btn-block">Send the request on WhatsApp</button>
+    </form>
+  </div>
+</div>
+
 <script src="../assets/js/config.js" defer></script>
+<script src="../assets/js/projects.js" defer></script>
 <script src="../assets/js/main.js" defer></script>
 </body>
 </html>
